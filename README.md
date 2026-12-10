@@ -3,7 +3,7 @@
 ## 使用方法
 
 ```
-https://nini22p.github.io/bangumi-wall/#username=<username>&subject=<subject>&collection=<collection>&aspect=<aspect>&rows=<rows>&padding=<padding>
+https://thu-pieris.github.io/bangumi-wall/#username=<username>&subject=<subject>&collection=<collection>&aspect=<aspect>&rows=<rows>&padding=<padding>
 ```
 
 ## 参数说明
@@ -24,25 +24,25 @@ padding: 每张图片之间的间距，任意整数，单位 px，如果不添�
 ### 动画收藏
 
 ```
-https://nini22p.github.io/bangumi-wall/#username=sai&subject=anime&collection=all
+https://thu-pieris.github.io/bangumi-wall/#username=sai&subject=anime&collection=all
 ```
 
 ### 游戏收藏
 
 ```
-https://nini22p.github.io/bangumi-wall/#username=sai&subject=game&collection=all
+https://thu-pieris.github.io/bangumi-wall/#username=sai&subject=game&collection=all
 ```
 
 ### 在看和看过的动画、游戏
 
 ```
-https://nini22p.github.io/bangumi-wall/#username=sai&subject=anime,game&collection=doing,collect
+https://thu-pieris.github.io/bangumi-wall/#username=sai&subject=anime,game&collection=doing,collect
 ```
 
 ### 音乐收藏
 
 ```
-https://nini22p.github.io/bangumi-wall/#username=sai&subject=music&collection=all&aspect=1&rows=4&padding=0
+https://thu-pieris.github.io/bangumi-wall/#username=sai&subject=music&collection=all&aspect=1&rows=4&padding=0
 ```
 
 ## 数据来源与 NSFW 过滤
