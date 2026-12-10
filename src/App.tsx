@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import './App.css'
 import type { Params, Subject } from './types'
-import { getSubjects } from './api'
+import { getSubjects, uniqueById } from './api'
 import Wall from './Wall'
 import { useHash } from './hooks/useHash'
 
@@ -18,16 +18,24 @@ function App() {
 
   useEffect(
     () => {
+      let cancelled = false;
+
       (async () => {
         let subjects: Subject[] = []
         const data = await getSubjects(params, 50, 0)
         subjects = subjects.concat(data.subjects)
-        if (data.total >= 50) {
+        if (data.total > 50) {
           const data = await getSubjects(params, 50, 50)
           subjects = subjects.concat(data.subjects)
         }
-        setSubjects(subjects)
+        if (!cancelled) {
+          setSubjects(uniqueById(subjects))
+        }
       })()
+
+      return () => {
+        cancelled = true
+      }
     },
     [params]
   )

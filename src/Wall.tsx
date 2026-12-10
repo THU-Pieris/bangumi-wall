@@ -93,6 +93,8 @@ export default function Wall({ subjects, params }: { subjects: Subject[], params
     setGrids(newGrids)
   }, [subjects, cols, rows])
 
+  const gridCount = grids.length
+
   const stopAnimation = useCallback(() => {
     if (animationTimer.current) {
       clearInterval(animationTimer.current)
@@ -104,7 +106,7 @@ export default function Wall({ subjects, params }: { subjects: Subject[], params
     stopAnimation()
 
     animationTimer.current = setInterval(() => {
-      if (grids.length === 0) return
+      if (gridCount === 0) return
 
       if (availableSubjects.current.size === 0) {
         console.warn('Animation stopped: No available unique subjects to flip.')
@@ -115,8 +117,8 @@ export default function Wall({ subjects, params }: { subjects: Subject[], params
       let randomIndex
 
       do {
-        randomIndex = Math.floor(Math.random() * grids.length)
-      } while (randomIndex === lastAnimatedIndex.current)
+        randomIndex = Math.floor(Math.random() * gridCount)
+      } while (gridCount > 1 && randomIndex === lastAnimatedIndex.current)
 
       lastAnimatedIndex.current = randomIndex
 
@@ -160,7 +162,7 @@ export default function Wall({ subjects, params }: { subjects: Subject[], params
       }, ANIMATION_DURATION)
 
     }, ANIMATION_INTERVAL + Math.random() * 500)
-  }, [grids, stopAnimation])
+  }, [gridCount, stopAnimation])
 
   useEffect(() => {
     if (document.visibilityState === 'visible') {

@@ -18,17 +18,20 @@ export async function getSubjects(
     }
 
     const data: CollectionResponse = await response.json()
-    const subject = data.data
-      .map(item => item.subject)
+    const subjects = uniqueById(data.data.map(item => item.subject))
 
-    return { subjects: [...new Set(subject)], limit: data.limit, offset: data.offset, total: data.total }
+    return { subjects, limit: data.limit, offset: data.offset, total: data.total }
   } catch (error) {
     console.error('获取 Bangumi 收藏失败:', error)
     return { subjects: [], limit: 0, offset: 0, total: 0 }
   }
 }
 
-const getApiUrl = (params: Params, limit: number, offset: number): string => {
+export function uniqueById(subjects: Subject[]): Subject[] {
+  return [...new Map(subjects.map(s => [s.id, s])).values()]
+}
+
+const getApiUrl =(params: Params, limit: number, offset: number): string => {
   const { username, subjectType, collectionType } = params
 
   const searchParams: Record<string, string> = {

@@ -20,6 +20,7 @@ export type CollectionType =
   | 'wish'
   | 'collect'
   | 'do'
+  | 'doing'
   | 'on_hold'
   | 'dropped';
 
@@ -28,12 +29,13 @@ export const collectionTypeMap: Record<CollectionType, string | null> = {
   'wish': '1',
   'collect': '2',
   'do': '3',
+  'doing': '3',
   'on_hold': '4',
   'dropped': '5',
 }
 
 export interface Subject {
-  id: string,
+  id: number,
   date: string,
   images: {
     'small': string,
