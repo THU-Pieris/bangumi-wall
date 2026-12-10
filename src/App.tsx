@@ -1,14 +1,14 @@
 import { useEffect, useState } from 'react'
 import './App.css'
 import type { Params, Subject } from './types'
-import { getSubjects, uniqueById } from './api'
+import { getSubjects } from './api'
 import Wall from './Wall'
 import { useHash } from './hooks/useHash'
 
 const defaultParams: Params = {
   username: 'sai',
-  subjectType: 'all',
-  collectionType: 'all',
+  subjectTypes: ['all'],
+  collectionTypes: ['all'],
   aspectRatio: 2 / 3,
 }
 
@@ -21,15 +21,9 @@ function App() {
       let cancelled = false;
 
       (async () => {
-        let subjects: Subject[] = []
-        const data = await getSubjects(params, 50, 0)
-        subjects = subjects.concat(data.subjects)
-        if (data.total > 50) {
-          const data = await getSubjects(params, 50, 50)
-          subjects = subjects.concat(data.subjects)
-        }
+        const subjects = await getSubjects(params)
         if (!cancelled) {
-          setSubjects(uniqueById(subjects))
+          setSubjects(subjects)
         }
       })()
 

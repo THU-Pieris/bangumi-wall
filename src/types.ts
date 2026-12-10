@@ -34,40 +34,57 @@ export const collectionTypeMap: Record<CollectionType, string | null> = {
   'dropped': '5',
 }
 
-export interface Subject {
-  id: number,
-  date: string,
-  images: {
-    'small': string,
-    'grid': string,
-    'medium': string,
-    'large': string,
-    'common': string,
-  },
-  name: string,
-  name_cn: string,
-  short_summary: string,
-  tags: {
-    name: string,
-    count: number,
-    total_cont: number,
-  }[],
-  rank: number,
+export interface SubjectImages {
+  small: string,
+  grid: string,
+  medium: string,
+  large: string,
+  common: string,
 }
 
+/** The user's own collection record for a subject. */
+export interface SubjectInterest {
+  rate: number,
+  type: number,
+  comment: string,
+  tags: string[],
+  epStatus: number,
+  volStatus: number,
+  /** Unix timestamp in seconds. */
+  updatedAt: number,
+}
+
+/** A subject as shown on the wall. Always has a cover and is never NSFW. */
+export interface Subject {
+  id: number,
+  name: string,
+  nameCN: string,
+  type: number,
+  info: string,
+  nsfw: boolean,
+  images: SubjectImages,
+  rating: {
+    rank: number,
+    score: number,
+    total: number,
+  },
+  interest?: SubjectInterest,
+}
+
+/** Raw item from the next API, where the cover may be missing. */
+export type ApiSubject = Omit<Subject, 'images'> & { images?: SubjectImages }
+
 export interface CollectionResponse {
-  data: {
-    subject: Subject;
-  }[];
-  limit: number;
-  offset: number;
+  data: ApiSubject[];
   total: number;
 }
 
 export interface Params {
   username: string,
-  subjectType?: SubjectType,
-  collectionType?: CollectionType,
+  /** One or more types; `['all']` means no filter. */
+  subjectTypes: SubjectType[],
+  /** One or more types; `['all']` means no filter. */
+  collectionTypes: CollectionType[],
   aspectRatio?: number,
   rows?: number,
   padding?: number,
